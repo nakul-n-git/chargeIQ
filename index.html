@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f6fa" id="themeColorMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ChargeIQ">
+<link rel="apple-touch-icon" href="icon_charge.png">
+<link rel="icon" type="image/png" href="icon_charge.png">
+<link rel="manifest" id="pwaManifestLink" href="manifest.json">
+<title>ChargeIQ v4 — EV Charging Intelligence</title>
+<style>
+:root{
+  --bg:#f3f6fa;
+  --surface:#ffffff;
+  --surface-alt:#f8fafc;
+  --surface-tint:#eef6f8;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --text:#0f172a;
+  --text-sec:#475569;
+  --muted:#64748b;
+  --primary:#0d9488;
+  --primary-hover:#0f766e;
+  --primary-soft:rgba(13,148,136,.10);
+  --primary-border:rgba(13,148,136,.28);
+  --accent:#2563eb;
+  --accent-soft:rgba(37,99,235,.09);
+  --green:#059669;
+  --green-bg:#ecfdf5;
+  --green-border:#a7f3d0;
+  --amber:#d97706;
+  --amber-bg:#fffbeb;
+  --amber-border:#fde68a;
+  --red:#dc2626;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 10px 25px -5px rgba(15,23,42,.06),0 4px 10px -3px rgba(15,23,42,.04);
+  --shadow-lg:0 20px 35px -10px rgba(15,23,42,.12);
+  --nav-bg:rgba(255,255,255,.88);
+  --radius:18px;
+}
+
+[data-theme="dark"]{
+  --bg:#09111e;
+  --surface:#101c2e;
+  --surface-alt:#15253c;
+  --surface-tint:#11293b;
+  --line:#21344c;
+  --line-strong:#314a69;
+  --text:#f1f5f9;
+  --text-sec:#cbd5e1;
+  --muted:#94a3b8;
+  --primary:#2dd4bf;
+  --primary-hover:#5eead4;
+  --primary-soft:rgba(45,212,191,.13);
+  --primary-border:rgba(45,212,191,.30);
+  --accent:#60a5fa;
+  --accent-soft:rgba(96,165,250,.13);
+  --green:#34d399;
+  --green-bg:rgba(16,185,129,.12);
+  --green-border:rgba(16,185,129,.32);
+  --amber:#fbbf24;
+  --amber-bg:rgba(245,158,11,.12);
+  --amber-border:rgba(245,158,11,.32);
+  --red:#f87171;
+  --shadow-sm:0 2px 6px rgba(0,0,0,.25);
+  --shadow-md:0 12px 28px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 48px rgba(0,0,0,.5);
+  --nav-bg:rgba(16,28,46,.88);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+  transition:background .2s ease,color .2s ease;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;transition:all .15s ease}
+
+.app{
+  max-width:1040px;
+  margin:0 auto;
+  padding:16px 16px 36px;
+}
+
+/* TOP BAR */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:42px;height:42px;border-radius:13px;
+  background:linear-gradient(135deg,#0d9488,#2563eb);
+  display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(13,148,136,.28);
+  flex-shrink:0;
+}
+.logo svg{width:24px;height:24px}
+.brand-title{
+  font-size:19px;font-weight:750;letter-spacing:-.3px;
+  display:flex;align-items:center;gap:7px;margin:0;
+}
+.badge{
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  padding:2px 7px;border-radius:99px;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  color:var(--primary);
+}
+.brand-sub{
+  font-size:11px;color:var(--muted);letter-spacing:.4px;display:block;margin-top:1px;
+}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  height:38px;padding:0 12px;border-radius:11px;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--text);font-size:13px;font-weight:550;
+  box-shadow:var(--shadow-sm);
+}
+.icon-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+
+/* COMPACT TELEMETRY STRIP */
+.status-strip{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:9px 14px;margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.status-items{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.chip-stat{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--text-sec);
+  background:var(--surface-alt);border:1px solid var(--line);
+  padding:4px 10px;border-radius:99px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.status-edit{
+  font-size:12px;font-weight:600;color:var(--primary);
+  background:transparent;border:0;padding:4px 6px;
+}
+.status-edit:hover{text-decoration:underline}
+
+/* DESKTOP TABS */
+.nav-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  background:var(--surface);border:1px solid var(--line);
+  padding:5px;border-radius:15px;margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.nav-tab{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:11px;padding:10px 12px;
+  background:transparent;color:var(--muted);
+  font-size:13.5px;font-weight:600;
+}
+.nav-tab svg{width:17px;height:17px;flex-shrink:0}
+.nav-tab:hover{color:var(--text);background:var(--surface-alt)}
+.nav-tab.active{
+  background:var(--primary);color:#ffffff;
+  box-shadow:0 4px 12px rgba(13,148,136,.28);
+}
+[data-theme="dark"] .nav-tab.active{color:#062321}
+
+/* MAIN GRID */
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+  gap:16px;align-items:start;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow-md);
+}
+.card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  margin-bottom:16px;
+}
+.card-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.2px}
+.card-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.reset-link{
+  border:1px solid var(--line);background:var(--surface-alt);
+  color:var(--text-sec);font-size:12px;font-weight:600;
+  padding:6px 11px;border-radius:9px;flex-shrink:0;
+}
+.reset-link:hover{border-color:var(--line-strong);color:var(--text)}
+
+/* FORM CONTROLS */
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:600;color:var(--text-sec);margin-bottom:6px}
+.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.35}
+input[type="number"],input[type="text"],input[type="datetime-local"],select{
+  width:100%;height:42px;padding:0 12px;
+  background:var(--surface-alt);
+  border:1px solid var(--line-strong);
+  border-radius:11px;color:var(--text);
+  font-size:14px;font-weight:550;outline:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input:focus,select:focus{
+  background:var(--surface);
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--primary-soft);
+}
+
+/* SEGMENTED CONTROL */
+.seg{
+  display:flex;background:var(--surface-alt);
+  border:1px solid var(--line);padding:3px;border-radius:11px;gap:3px;
+}
+.seg button{
+  flex:1;border:0;border-radius:8px;padding:8px 8px;
+  background:transparent;color:var(--muted);
+  font-size:12.5px;font-weight:600;
+}
+.seg button.active{
+  background:var(--surface);color:var(--text);
+  box-shadow:var(--shadow-sm);
+}
+
+/* QUICK CHIPS & SHARED GUN PILL */
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.qchip{
+  border:1px solid var(--line);background:var(--surface-alt);
+  color:var(--text-sec);font-size:11.5px;font-weight:600;
+  padding:4px 9px;border-radius:8px;
+}
+.qchip:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.qchip.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+
+.shared-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:9px;padding:8px 11px;
+  background:var(--surface-alt);border:1px solid var(--line);
+  border-radius:10px;font-size:12px;
+}
+.shared-toggle-row label{margin:0;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text-sec);font-weight:600}
+.shared-toggle-row input{width:15px;height:15px;accent-color:var(--amber)}
+.shared-badge{
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;
+  background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);
+}
+
+/* VISUAL BATTERY BAR */
+.soc-visual{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:13px;padding:11px 13px;
+}
+.soc-labels{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;font-weight:650;margin-bottom:7px;
+}
+.soc-labels span:last-child{color:var(--primary)}
+.battery-track{
+  height:12px;border-radius:99px;
+  background:var(--line);overflow:hidden;position:relative;
+}
+.battery-existing{
+  height:100%;background:var(--muted);opacity:.38;
+  position:absolute;left:0;top:0;transition:width .25s ease;
+}
+.battery-added{
+  height:100%;
+  background:linear-gradient(90deg,#0d9488,#10b981);
+  position:absolute;top:0;border-radius:0 99px 99px 0;
+  transition:left .25s ease,width .25s ease;
+}
+
+/* PRIMARY BUTTON */
+.primary-btn{
+  width:100%;height:44px;margin-top:16px;
+  border:0;border-radius:12px;
+  background:linear-gradient(135deg,#0d9488,#2563eb);
+  color:#fff;font-size:14px;font-weight:650;
+  box-shadow:0 6px 16px rgba(13,148,136,.25);
+}
+.primary-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+
+/* RESULT CARD */
+.hero-metric{
+  background:var(--surface-tint);
+  border:1px solid var(--primary-border);
+  border-radius:15px;padding:16px;
+}
+.hero-metric .eyebrow{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.7px;color:var(--primary);
+}
+.hero-metric .big-val{
+  font-size:clamp(28px,5vw,38px);font-weight:800;
+  letter-spacing:-.8px;margin:3px 0 2px;color:var(--text);
+}
+.hero-metric .sub-val{font-size:12.5px;color:var(--text-sec)}
+
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px;
+}
+.kpi{
+  background:var(--surface-alt);border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;
+}
+.kpi b{display:block;font-size:15.5px;font-weight:750;color:var(--text)}
+.kpi small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+
+.sweet-spot-alert{
+  margin-top:12px;padding:11px 13px;border-radius:12px;
+  background:var(--amber-bg);border:1px solid var(--amber-border);
+  color:var(--text);font-size:12px;line-height:1.45;
+  display:flex;align-items:flex-start;gap:9px;
+}
+.sweet-spot-alert strong{color:var(--amber)}
+
+.curve-box{
+  margin-top:13px;padding:12px;
+  background:var(--surface-alt);border:1px solid var(--line);
+  border-radius:13px;
+}
+.curve-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;font-weight:650;color:var(--text-sec);margin-bottom:6px;
+}
+.curve-head span{color:var(--primary);font-weight:700}
+.curve-svg{width:100%;height:78px;display:block}
+
+
+.empty-state{
+  border:1px dashed var(--line-strong);
+  background:var(--surface-alt);
+  border-radius:14px;
+  padding:22px 16px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+.empty-state strong{
+  display:block;
+  color:var(--text-sec);
+  font-size:14px;
+  margin-bottom:4px;
+}
+
+.footnote{font-size:11.5px;color:var(--muted);margin-top:11px;line-height:1.45}
+
+/* COMPARE */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.station-card{
+  background:var(--surface-alt);border:1px solid var(--line);
+  border-radius:15px;padding:15px;position:relative;
+  transition:border-color .2s,box-shadow .2s;
+}
+.station-card.winner{
+  background:var(--green-bg);
+  border-color:var(--green-border);
+  box-shadow:0 6px 18px rgba(5,150,105,.10);
+}
+.station-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;
+}
+.station-top h3{margin:0;font-size:15px;font-weight:700}
+.win-pill{
+  font-size:10.5px;font-weight:750;padding:3px 8px;border-radius:99px;
+  background:var(--green);color:#fff;letter-spacing:.3px;
+}
+.bar-compare{margin-top:12px;display:grid;gap:9px}
+.bar-row{font-size:12px}
+.bar-row-head{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px;color:var(--text-sec)}
+.bar-bg{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--primary);transition:width .3s ease}
+.bar-fill.alt{background:var(--accent)}
+
+.rec-banner{
+  margin-top:13px;padding:13px 15px;border-radius:13px;
+  background:var(--green-bg);border:1px solid var(--green-border);
+  color:var(--text);font-size:13px;line-height:1.5;
+}
+.rec-banner strong{color:var(--green)}
+
+.inlinecheck{
+  display:flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:550;color:var(--text-sec);cursor:pointer;
+}
+.inlinecheck input{width:16px;height:16px;accent-color:var(--primary)}
+
+/* SETTINGS MODAL DRAWER */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,23,42,.48);
+  backdrop-filter:blur(4px);
+  display:none;align-items:flex-end;justify-content:center;
+  z-index:50;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:740px;max-height:88vh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;padding:22px;
+  box-shadow:var(--shadow-lg);
+  animation:slideUp .2s ease;
+}
+@keyframes slideUp{from{transform:translateY(18px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:14px;
+}
+.modal-header h2{margin:0;font-size:18px;font-weight:750}
+.close-btn{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--surface-alt);border:1px solid var(--line);
+  color:var(--text);font-size:16px;display:grid;place-items:center;
+}
+.sec-label{
+  font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.7px;
+  color:var(--primary);margin:16px 0 9px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;
+}
+.sec-label span{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+.calib-box{
+  background:var(--surface-alt);border:1px solid var(--line);
+  border-radius:14px;padding:13px;margin-top:6px;
+}
+.calib-out{
+  margin-top:10px;padding:9px 11px;border-radius:10px;
+  background:var(--surface-tint);border:1px solid var(--primary-border);
+  font-size:12px;color:var(--text-sec);line-height:1.45;
+}
+.modal-actions{
+  display:flex;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+}
+.modal-actions button{flex:1;height:42px;border-radius:11px;font-weight:650;font-size:13.5px}
+
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
+  background:#0f172a;color:#f8fafc;
+  padding:9px 16px;border-radius:99px;font-size:12.5px;font-weight:600;
+  display:none;z-index:60;box-shadow:var(--shadow-lg);
+}
+
+/* MOBILE BOTTOM NAVIGATION */
+@media(max-width:780px){
+  .app{padding:14px 12px 92px}
+  .layout{grid-template-columns:1fr}
+  .compare-grid{grid-template-columns:1fr}
+  .nav-tabs{
+    position:fixed;bottom:0;left:0;right:0;z-index:40;
+    margin:0;border-radius:0;border-left:0;border-right:0;border-bottom:0;
+    background:var(--nav-bg);backdrop-filter:blur(12px);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 20px rgba(15,23,42,.08);
+  }
+  .nav-tab{flex-direction:column;gap:3px;padding:7px 4px;font-size:11px}
+  .modal-backdrop{padding:0}
+  .modal{border-radius:22px 22px 0 0;max-height:90vh}
+}
+@media(min-width:781px){
+  .modal-backdrop{align-items:center}
+  .toast{bottom:22px}
+}
+@media(max-width:420px){
+  .formgrid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">ChargeIQ <span class="badge">v4.1</span></h1>
+        <span class="brand-sub">EV Charging &amp; Range Planner</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn hidden" id="installBtn" title="Install ChargeIQ app">⬇ Install</button>
+      <button class="icon-btn" id="themeBtn" title="Switch Light / Dark theme" aria-label="Toggle theme">☀ Light</button>
+      <button class="icon-btn" id="settingsBtn">⚙ Settings</button>
+    </div>
+  </header>
+
+  <!-- VEHICLE TELEMETRY STRIP -->
+  <div class="status-strip">
+    <div class="status-items">
+      <span class="chip-stat"><span class="dot"></span><span id="batteryPill">40 kWh Pack</span></span>
+      <span class="chip-stat"><span id="limitPill">65 kW Max DC</span></span>
+      <span class="chip-stat"><span id="effPill">88% Eff.</span></span>
+      <span class="chip-stat"><span id="rangePill">7.5 km/kWh</span></span>
+    </div>
+    <button class="status-edit" id="editCurveLink">Tune Curves &amp; Calibrate →</button>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs" aria-label="Calculators">
+    <button class="nav-tab active" data-tab="time">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Time</span>
+    </button>
+    <button class="nav-tab" data-tab="cost">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12M6 9h12M6 14l8 7M6 14h4a4 4 0 0 0 0-8"/></svg>
+      <span>Cost</span>
+    </button>
+    <button class="nav-tab" data-tab="compare">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+      <span>Compare</span>
+    </button>
+    <button class="nav-tab" data-tab="required">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+      <span>Plan</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: CHARGING TIME -->
+  <section id="time" class="panel">
+    <div class="layout">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Charging Time</h2>
+            <p>Live duration, range gained &amp; stepped AC/DC taper</p>
+          </div>
+          <button class="reset-link" id="resetTime">Reset</button>
+        </div>
+
+        <div class="formgrid">
+          <div class="field full">
+            <label>Charger Type</label>
+            <div class="seg" id="timeType">
+              <button class="active" data-v="Slow">Slow · AC</button>
+              <button data-v="Fast">Fast · DC</button>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="timeKw">Charger Power (kW)</label>
+            <input id="timeKw" type="number" min="0.1" max="1000" step="0.1" value="3.3">
+            <div class="chip-row" id="powerChips">
+              <button type="button" class="qchip active" data-kw="3.3" data-type="Slow">3.3 kW Home</button>
+              <button type="button" class="qchip" data-kw="7.2" data-type="Slow">7.2 kW Wallbox</button>
+              <button type="button" class="qchip" data-kw="30" data-type="Fast">30 kW DC</button>
+              <button type="button" class="qchip" data-kw="60" data-type="Fast">60 kW DC</button>
+              <button type="button" class="qchip" data-kw="120" data-type="Fast">120 kW DC</button>
+              <button type="button" class="qchip" data-kw="180" data-type="Fast">180 kW DC</button>
+            </div>
+            <div class="shared-toggle-row hidden" id="timeSharedRow">
+              <label><input type="checkbox" id="timeShared"> Dual-gun shared charger (½ power)</label>
+              <span class="shared-badge" id="timeSharedEffKw">30 kW effective</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="timeStart">Start Battery (%)</label>
+            <input id="timeStart" type="number" min="0" max="99" step="1" value="45">
+          </div>
+
+          <div class="field">
+            <label for="timeEnd">Target Battery (%)</label>
+            <input id="timeEnd" type="number" min="1" max="100" step="1" value="100">
+          </div>
+
+          <div class="field full">
+            <div class="soc-visual">
+              <div class="soc-labels">
+                <span id="timeSocLabel">45% → 100%</span>
+                <span id="timeKwhLabel">+22.0 kWh · +165 km</span>
+              </div>
+              <div class="battery-track">
+                <div class="battery-existing" id="timeBarBase" style="width:45%"></div>
+                <div class="battery-added" id="timeBarAdd" style="left:45%;width:55%"></div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Schedule By</label>
+            <div class="seg" id="timeMode">
+              <button class="active" data-v="start">Start Time</button>
+              <button data-v="end">Target Finish</button>
+            </div>
+          </div>
+
+          <div class="field" id="startTimeWrap">
+            <label for="startTime">Plug-in Time</label>
+            <input id="startTime" type="datetime-local">
+          </div>
+
+          <div class="field hidden" id="endTimeWrap">
+            <label for="endTime">Ready By</label>
+            <input id="endTime" type="datetime-local">
+          </div>
+        </div>
+
+        <button class="primary-btn" id="calcTime">Recalculate Schedule</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Session Forecast</h2>
+            <p>Shown after you click Recalculate Schedule</p>
+          </div>
+        </div>
+        <div id="timeResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CHARGING COST -->
+  <section id="cost" class="panel hidden">
+    <div class="layout">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Charging Cost</h2>
+            <p>Billed supply energy, taxes, cost/km &amp; session fees</p>
+          </div>
+          <button class="reset-link" id="resetCost">Reset</button>
+        </div>
+
+        <div class="formgrid">
+          <div class="field full">
+            <label for="costType">Charging Source</label>
+            <select id="costType">
+              <option>Home</option>
+              <option>Home solar</option>
+              <option>Public AC</option>
+              <option>Public DC</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="costRate">Tariff Rate (₹/unit)</label>
+            <input id="costRate" type="number" min="0" step="0.01" value="8">
+          </div>
+
+          <div class="field">
+            <label for="costExtra">Other Charges (₹)</label>
+            <input id="costExtra" type="number" min="0" step="0.01" value="0">
+          </div>
+
+          <div class="field">
+            <label for="costStart">Start Battery (%)</label>
+            <input id="costStart" type="number" min="0" max="99" value="30">
+          </div>
+
+          <div class="field">
+            <label for="costEnd">Target Battery (%)</label>
+            <input id="costEnd" type="number" min="1" max="100" value="80">
+          </div>
+
+          <div class="field full">
+            <label class="inlinecheck">
+              <input id="gstToggle" type="checkbox" checked>
+              Apply <span class="gstLabel">18</span>% GST for Public AC / DC
+            </label>
+            <div class="hint">Uncheck if the operator's displayed tariff already includes GST.</div>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="calcCost">Calculate Cost</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Cost Breakdown</h2>
+            <p>Shown after you click Calculate Cost</p>
+          </div>
+        </div>
+        <div id="costResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: COMPARE STATIONS -->
+  <section id="compare" class="panel hidden">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Compare Charging Stations</h2>
+          <p>Side-by-side cost &amp; duration comparison for the same top-up</p>
+        </div>
+        <button class="reset-link" id="resetCompare">Reset</button>
+      </div>
+
+      <div class="formgrid" style="margin-bottom:14px">
+        <div class="field">
+          <label for="cmpStart">Start Battery (%)</label>
+          <input id="cmpStart" type="number" min="0" max="99" value="30">
+        </div>
+        <div class="field">
+          <label for="cmpEnd">Target Battery (%)</label>
+          <input id="cmpEnd" type="number" min="1" max="100" value="80">
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="station-card" id="boxA">
+          <div class="station-top">
+            <h3>Station A</h3>
+          </div>
+          <div class="formgrid">
+            <div class="field full"><label for="aName">Name</label><input id="aName" type="text" value="Station A"></div>
+            <div class="field"><label for="aType">Source</label><select id="aType"><option>Public AC</option><option selected>Public DC</option><option>Home</option><option>Home solar</option></select></div>
+            <div class="field"><label for="aKw">Power (kW)</label><input id="aKw" type="number" min="0.1" step="0.1" value="60"></div>
+            <div class="field"><label for="aRate">Rate (₹/unit)</label><input id="aRate" type="number" min="0" step="0.01" value="26"></div>
+            <div class="field"><label for="aExtra">Other Fees (₹)</label><input id="aExtra" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field full">
+              <label class="inlinecheck"><input type="checkbox" id="aShared"> Dual-gun shared (½ power)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-card" id="boxB">
+          <div class="station-top">
+            <h3>Station B</h3>
+          </div>
+          <div class="formgrid">
+            <div class="field full"><label for="bName">Name</label><input id="bName" type="text" value="Station B"></div>
+            <div class="field"><label for="bType">Source</label><select id="bType"><option>Public AC</option><option selected>Public DC</option><option>Home</option><option>Home solar</option></select></div>
+            <div class="field"><label for="bKw">Power (kW)</label><input id="bKw" type="number" min="0.1" step="0.1" value="120"></div>
+            <div class="field"><label for="bRate">Rate (₹/unit)</label><input id="bRate" type="number" min="0" step="0.01" value="24.5"></div>
+            <div class="field"><label for="bExtra">Other Fees (₹)</label><input id="bExtra" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field full">
+              <label class="inlinecheck"><input type="checkbox" id="bShared"> Dual-gun shared (½ power)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="calcCompare">Compare Both Stations</button>
+      <div id="compareResult" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CHARGE REQUIRED PLAN (FORWARD + REVERSE MODES) -->
+  <section id="required" class="panel hidden">
+    <div class="layout">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Session Planner</h2>
+            <p>Plan by target SOC%, stop duration, or wallet budget</p>
+          </div>
+          <button class="reset-link" id="resetRequired">Reset</button>
+        </div>
+
+        <div class="formgrid">
+          <div class="field full">
+            <label>Planning Mode</label>
+            <div class="seg" id="planMode">
+              <button class="active" data-v="soc">Target SOC %</button>
+              <button data-v="time">Fixed Time</button>
+              <button data-v="budget">Fixed Budget ₹</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reqStart">Current Battery (%)</label>
+            <input id="reqStart" type="number" min="0" max="99" value="25">
+          </div>
+
+          <div class="field" id="planEndWrap">
+            <label for="reqEnd">Desired Battery (%)</label>
+            <input id="reqEnd" type="number" min="1" max="100" value="80">
+          </div>
+
+          <div class="field hidden" id="planMinsWrap">
+            <label for="reqMins">Stop Duration (mins)</label>
+            <input id="reqMins" type="number" min="1" max="1440" value="30">
+          </div>
+
+          <div class="field hidden" id="planBudgetWrap">
+            <label for="reqBudget">Wallet Budget (₹)</label>
+            <input id="reqBudget" type="number" min="1" max="100000" value="500">
+          </div>
+
+          <div class="field">
+            <label for="reqType">Charging Source</label>
+            <select id="reqType">
+              <option>Home</option>
+              <option>Home solar</option>
+              <option>Public AC</option>
+              <option selected>Public DC</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reqKw">Charger Power (kW)</label>
+            <input id="reqKw" type="number" min="0.1" max="1000" step="0.1" value="60">
+          </div>
+
+          <div class="field">
+            <label for="reqRate">Tariff Rate (₹/unit)</label>
+            <input id="reqRate" type="number" min="0" step="0.01" value="26">
+          </div>
+
+          <div class="field">
+            <label for="reqExtra">Other Charges (₹)</label>
+            <input id="reqExtra" type="number" min="0" step="0.01" value="0">
+          </div>
+
+          <div class="field full">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+              <label class="inlinecheck">
+                <input id="reqGst" type="checkbox" checked>
+                Include <span class="gstLabel">18</span>% GST
+              </label>
+              <label class="inlinecheck" id="reqSharedWrap">
+                <input id="reqShared" type="checkbox">
+                Shared gun (½ power)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="calcRequired">Calculate Session Plan</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Your Charging Plan</h2>
+            <p>Shown after you click Calculate Session Plan</p>
+          </div>
+        </div>
+        <div id="reqResult"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="settingsTitle">Vehicle, Range &amp; Taper Calibration</h2>
+      <button class="close-btn" id="closeSettings" aria-label="Close settings">✕</button>
+    </div>
+
+    <div class="sec-label">Vehicle, Range &amp; Billing Defaults</div>
+    <div class="formgrid">
+      <div class="field"><label for="battery">Usable Battery (kWh)</label><input id="battery" type="number" min="0.1" max="500" step="0.1" value="40"></div>
+      <div class="field"><label for="vehicleLimit">Vehicle DC Limit (kW)</label><input id="vehicleLimit" type="number" min="0.1" max="1000" step="0.1" value="65"></div>
+      <div class="field"><label for="efficiency">Charging Efficiency (%)</label><input id="efficiency" type="number" min="50" max="100" step="0.5" value="88"></div>
+      <div class="field"><label for="kmPerKwh">Real-World Range (km/kWh)</label><input id="kmPerKwh" type="number" min="1" max="20" step="0.1" value="7.5"><div class="hint">7.5 km/kWh ≈ 300 km on 40 kWh</div></div>
+      <div class="field"><label for="gstRate">Public GST (%)</label><input id="gstRate" type="number" min="0" max="100" step="0.1" value="18"></div>
+      <div class="field"><label for="homeRate">Home Tariff (₹/unit)</label><input id="homeRate" type="number" min="0" step="0.01" value="8"></div>
+      <div class="field"><label for="solarRate">Home Solar (₹/unit)</label><input id="solarRate" type="number" min="0" step="0.01" value="3"></div>
+      <div class="field"><label for="acRate">Public AC (₹/unit)</label><input id="acRate" type="number" min="0" step="0.01" value="19"></div>
+      <div class="field"><label for="dcRate">Public DC (₹/unit)</label><input id="dcRate" type="number" min="0" step="0.01" value="26"></div>
+    </div>
+
+    <div class="sec-label">
+      Real-Session Self-Calibration Helper
+      <span>Compare an actual charging session against the model</span>
+    </div>
+    <div class="calib-box">
+      <div class="formgrid">
+        <div class="field">
+          <label for="calType">Session Type</label>
+          <select id="calType">
+            <option value="Slow">Slow · AC</option>
+            <option value="Fast">Fast · DC</option>
+          </select>
+        </div>
+        <div class="field"><label for="calKw">Charger Power (kW)</label><input id="calKw" type="number" min="0.1" step="0.1" value="3.3"></div>
+        <div class="field"><label for="calStart">Start SOC (%)</label><input id="calStart" type="number" min="0" max="99" value="45"></div>
+        <div class="field"><label for="calEnd">End SOC (%)</label><input id="calEnd" type="number" min="1" max="100" value="100"></div>
+        <div class="field full"><label for="calActualMins">Actual Observed Duration (minutes)</label><input id="calActualMins" type="number" min="1" max="3000" value="540"><div class="hint">Example: 9 hours = 540 minutes</div></div>
+      </div>
+      <div class="calib-out" id="calibResult">Enter a real session above to inspect implied average power &amp; calibration match.</div>
+    </div>
+
+    <div class="sec-label">
+      Slow · AC Taper Bands (%)
+      <span>Option C: 88% eff. + stepped top taper</span>
+    </div>
+    <div class="formgrid">
+      <div class="field"><label for="ac1">0–70% SOC (%)</label><input id="ac1" type="number" min="10" max="100" step="1" value="96"></div>
+      <div class="field"><label for="ac2">70–80% SOC (%)</label><input id="ac2" type="number" min="10" max="100" step="1" value="90"></div>
+      <div class="field"><label for="ac3">80–90% SOC (%)</label><input id="ac3" type="number" min="10" max="100" step="1" value="82"></div>
+      <div class="field"><label for="ac4">90–100% SOC (%)</label><input id="ac4" type="number" min="10" max="100" step="1" value="60"></div>
+    </div>
+
+    <div class="sec-label">
+      Fast · DC Taper Bands (%)
+      <span>Tata Punch.ev 40 kWh smooth power envelope</span>
+    </div>
+    <div class="formgrid">
+      <div class="field full">
+        <label for="curvePreset">DC Curve Preset</label>
+        <select id="curvePreset">
+          <option value="punch40">Tata Punch.ev 40 kWh Envelope (Default)</option>
+          <option value="gentle">Gentle DC Taper</option>
+          <option value="conservative">Conservative / Warm Pack DC Taper</option>
+        </select>
+      </div>
+      <div class="field"><label for="dc1">0–40% SOC (%)</label><input id="dc1" type="number" min="5" max="100" step="1" value="99"></div>
+      <div class="field"><label for="dc2">40–60% SOC (%)</label><input id="dc2" type="number" min="5" max="100" step="1" value="80"></div>
+      <div class="field"><label for="dc3">60–80% SOC (%)</label><input id="dc3" type="number" min="5" max="100" step="1" value="66"></div>
+      <div class="field"><label for="dc4">80–90% SOC (%)</label><input id="dc4" type="number" min="5" max="100" step="1" value="48"></div>
+      <div class="field"><label for="dc5">90–100% SOC (%)</label><input id="dc5" type="number" min="5" max="100" step="1" value="25"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="reset-link" id="resetSettings">Restore Defaults</button>
+      <button class="primary-btn" style="margin-top:0" id="saveSettings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const defaults = {
+  battery: 40,
+  vehicleLimit: 65,
+  efficiency: 88,
+  kmPerKwh: 7.5,
+  gstRate: 18,
+  homeRate: 8,
+  solarRate: 3,
+  acRate: 19,
+  dcRate: 26,
+  ac1: 96,
+  ac2: 90,
+  ac3: 82,
+  ac4: 60,
+  curvePreset: 'punch40',
+  dc1: 99,
+  dc2: 80,
+  dc3: 66,
+  dc4: 48,
+  dc5: 25
+};
+
+const dcPresets = {
+  punch40: { dc1: 99, dc2: 80, dc3: 66, dc4: 48, dc5: 25 },
+  gentle:  { dc1: 100, dc2: 90, dc3: 78, dc4: 58, dc5: 32 },
+  conservative: { dc1: 92, dc2: 72, dc3: 58, dc4: 40, dc5: 20 }
+};
+
+let cfg = { ...defaults };
+
+const calculatedPanels = {
+  time: false,
+  cost: false,
+  compare: false,
+  required: false
+};
+
+function setEmptyState(targetId, title, detail) {
+  $(targetId).innerHTML = `<div class="empty-state"><strong>${title}</strong>${detail}</div>`;
+}
+
+function resetAllResultPanels() {
+  calculatedPanels.time = false;
+  calculatedPanels.cost = false;
+  calculatedPanels.compare = false;
+  calculatedPanels.required = false;
+  setEmptyState('timeResult', 'No schedule calculated yet', 'Set your charger, battery %, and schedule above, then click <strong>Recalculate Schedule</strong>.');
+  setEmptyState('costResult', 'No cost calculated yet', 'Enter your charging source, tariff, and battery range above, then click <strong>Calculate Cost</strong>.');
+  $('compareResult').innerHTML = '';
+  setEmptyState('reqResult', 'No session plan calculated yet', 'Choose a planning mode and inputs above, then click <strong>Calculate Session Plan</strong>.');
+}
+
+
+const rateMap = () => ({
+  'Home': cfg.homeRate,
+  'Home solar': cfg.solarRate,
+  'Public AC': cfg.acRate,
+  'Public DC': cfg.dcRate
+});
+
+const isPublic = t => t === 'Public AC' || t === 'Public DC';
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function validNumber(id, label, min, max, allowZero = true) {
+  const raw = $(id).value;
+  if (raw === '' || raw === null) throw new Error(`${label} is required.`);
+  const v = Number(raw);
+  if (!Number.isFinite(v) || v < min || v > max || (!allowZero && v === 0)) {
+    throw new Error(`${label} must be ${allowZero ? 'between ' : 'greater than '}${min} and ${max}.`);
+  }
+  return v;
+}
+
+function socRange(a, b) {
+  if (a < 0 || a > 99) throw new Error('Start battery must be between 0% and 99%.');
+  if (b < 1 || b > 100) throw new Error('Target battery must be between 1% and 100%.');
+  if (b <= a) throw new Error('Target battery must be higher than start battery.');
+}
+
+function energyBattery(a, b) {
+  return cfg.battery * (b - a) / 100;
+}
+
+function gridEnergy(storedKwh) {
+  return storedKwh / (cfg.efficiency / 100);
+}
+
+function rangeAdded(storedKwh) {
+  return storedKwh * cfg.kmPerKwh;
+}
+
+function taperFactor(soc, type) {
+  if (type === 'Slow') {
+    const f = soc < 70 ? cfg.ac1 : soc < 80 ? cfg.ac2 : soc < 90 ? cfg.ac3 : cfg.ac4;
+    return f / 100;
+  }
+  const f = soc < 40 ? cfg.dc1 : soc < 60 ? cfg.dc2 : soc < 80 ? cfg.dc3 : soc < 90 ? cfg.dc4 : cfg.dc5;
+  return f / 100;
+}
+
+function effectiveChargerKw(rawKw, type, shared = false) {
+  const gunKw = (type === 'Fast' && shared) ? rawKw / 2 : rawKw;
+  return type === 'Fast' ? Math.min(gunKw, cfg.vehicleLimit) : gunKw;
+}
+
+function durationMinutes(start, end, chargerKw, type, shared = false) {
+  const step = 0.25;
+  const eff = cfg.efficiency / 100;
+  const baseKw = effectiveChargerKw(chargerKw, type, shared);
+  let mins = 0;
+  for (let s = start; s < end; s += step) {
+    let bandEnd = Math.min(end, Math.round((s + step) * 100) / 100);
+    if (bandEnd <= s) bandEnd = Math.min(end, s + step);
+    const midSoc = (s + bandEnd) / 2;
+    const kw = baseKw * taperFactor(midSoc, type);
+    if (kw <= 0) throw new Error('Effective charging power must be above zero.');
+    const storedBandKwh = cfg.battery * (bandEnd - s) / 100;
+    const supplyBandKwh = storedBandKwh / eff;
+    mins += (supplyBandKwh / kw) * 60;
+  }
+  return mins;
+}
+
+// Forward simulation for Fixed Time or Fixed Budget
+function simulateForwardByTime(startSoc, targetMins, chargerKw, type, shared = false) {
+  const step = 0.25;
+  const eff = cfg.efficiency / 100;
+  const baseKw = effectiveChargerKw(chargerKw, type, shared);
+  let elapsed = 0;
+  let soc = startSoc;
+  while (soc < 100 && elapsed < targetMins) {
+    const nextSoc = Math.min(100, Math.round((soc + step) * 100) / 100);
+    const midSoc = (soc + nextSoc) / 2;
+    const kw = baseKw * taperFactor(midSoc, type);
+    const storedStep = cfg.battery * (nextSoc - soc) / 100;
+    const supplyStep = storedStep / eff;
+    const stepMins = (supplyStep / kw) * 60;
+    if (elapsed + stepMins <= targetMins) {
+      elapsed += stepMins;
+      soc = nextSoc;
+    } else {
+      const frac = (targetMins - elapsed) / stepMins;
+      soc += (nextSoc - soc) * frac;
+      elapsed = targetMins;
+      break;
+    }
+  }
+  return { endSoc: Math.min(100, soc), usedMins: elapsed, hitFull: soc >= 99.99 };
+}
+
+function money(kwhGrid, type, rate, extra, gstOn) {
+  const energy = kwhGrid * rate;
+  const sub = energy + extra;
+  const gst = isPublic(type) && gstOn ? (sub * cfg.gstRate) / 100 : 0;
+  return { energy, extra, gst, total: sub + gst, sub };
+}
+
+function fmt(n, d = 2) {
+  return Number(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function durationText(mins) {
+  const m = Math.round(mins);
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  return h ? `${h} hr ${r} min` : `${r} min`;
+}
+
+function dateLocal(d) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function setSegment(id, value) {
+  $(id).querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.v === value));
+}
+
+function getSegment(id) {
+  return $(id).querySelector('button.active').dataset.v;
+}
+
+function refreshBadges() {
+  $('batteryPill').textContent = `${cfg.battery} kWh Pack`;
+  $('limitPill').textContent = `${cfg.vehicleLimit} kW Max DC`;
+  $('effPill').textContent = `${cfg.efficiency}% Eff.`;
+  $('rangePill').textContent = `${cfg.kmPerKwh} km/kWh`;
+  document.querySelectorAll('.gstLabel').forEach(el => { el.textContent = cfg.gstRate; });
+}
+
+// THEME TOGGLE
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('chargeIQ_theme', theme);
+  $('themeBtn').textContent = theme === 'dark' ? '☾ Dark' : '☀ Light';
+  $('themeColorMeta').setAttribute('content', theme === 'dark' ? '#09111e' : '#f3f6fa');
+}
+
+$('themeBtn').onclick = () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+};
+
+// SVG POWER CURVE GENERATOR
+function buildCurveSvg(type, baseKw, startSoc, endSoc) {
+  const pts = [];
+  const maxKw = Math.max(baseKw, 1);
+  for (let soc = 0; soc <= 100; soc += 2) {
+    const kw = baseKw * taperFactor(soc, type);
+    const x = (soc / 100) * 300;
+    const y = 66 - (kw / maxKw) * 52;
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  const activePts = [];
+  for (let soc = startSoc; soc <= endSoc; soc += 1) {
+    const kw = baseKw * taperFactor(soc, type);
+    const x = (soc / 100) * 300;
+    const y = 66 - (kw / maxKw) * 52;
+    activePts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  const x1 = (startSoc / 100) * 300;
+  const x2 = (endSoc / 100) * 300;
+  const activeArea = activePts.length > 1
+    ? `M ${x1.toFixed(1)},66 L ${activePts.join(' L ')} L ${x2.toFixed(1)},66 Z`
+    : '';
+
+  return `
+    <svg class="curve-svg" viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="66" x2="300" y2="66" stroke="var(--line)" stroke-width="1"/>
+      <line x1="0" y1="40" x2="300" y2="40" stroke="var(--line)" stroke-dasharray="3 3" stroke-width="1"/>
+      <line x1="0" y1="14" x2="300" y2="14" stroke="var(--line)" stroke-dasharray="3 3" stroke-width="1"/>
+      ${activeArea ? `<path d="${activeArea}" fill="var(--primary)" opacity="0.18"/>` : ''}
+      <polyline fill="none" stroke="var(--line-strong)" stroke-width="2" points="${pts.join(' ')}"/>
+      ${activePts.length > 1 ? `<polyline fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" points="${activePts.join(' ')}"/>` : ''}
+      <text x="2" y="75" font-size="8.5" fill="var(--muted)">0%</text>
+      <text x="142" y="75" font-size="8.5" fill="var(--muted)">50%</text>
+      <text x="278" y="75" font-size="8.5" fill="var(--muted)">100%</text>
+    </svg>
+  `;
+}
+
+function updateSocVisual() {
+  const a = Math.max(0, Math.min(99, Number($('timeStart').value) || 0));
+  const b = Math.max(a + 1, Math.min(100, Number($('timeEnd').value) || 100));
+  const stored = energyBattery(a, b);
+  const km = rangeAdded(stored);
+  $('timeSocLabel').textContent = `${a}% → ${b}%`;
+  $('timeKwhLabel').textContent = `+${fmt(stored, 1)} kWh · +${Math.round(km)} km`;
+  $('timeBarBase').style.width = `${a}%`;
+  $('timeBarAdd').style.left = `${a}%`;
+  $('timeBarAdd').style.width = `${Math.max(0, b - a)}%`;
+}
+
+function syncSharedUi() {
+  const type = getSegment('timeType');
+  const rawKw = Number($('timeKw').value) || 0;
+  const shared = $('timeShared').checked;
+  $('timeSharedRow').classList.toggle('hidden', type !== 'Fast');
+  const effKw = effectiveChargerKw(rawKw, type, shared);
+  $('timeSharedEffKw').textContent = `${fmt(effKw, 1)} kW usable`;
+}
+
+// 1. CHARGING TIME
+function calculateTime(silent = false, forceRender = false) {
+  if (!silent) calculatedPanels.time = true;
+  if (silent && !calculatedPanels.time && !forceRender) { updateSocVisual(); syncSharedUi(); return; }
+  try {
+    const type = getSegment('timeType');
+    const kw = validNumber('timeKw', 'Charger power', 0.1, 1000, false);
+    const a = validNumber('timeStart', 'Start battery', 0, 99);
+    const b = validNumber('timeEnd', 'Target battery', 1, 100, false);
+    const shared = $('timeShared').checked;
+    socRange(a, b);
+    updateSocVisual();
+    syncSharedUi();
+
+    const mins = durationMinutes(a, b, kw, type, shared);
+    let start, end;
+    if (getSegment('timeMode') === 'start') {
+      start = new Date($('startTime').value);
+      if (isNaN(start)) throw new Error('Choose a valid plug-in time.');
+      end = new Date(start.getTime() + mins * 60000);
+    } else {
+      end = new Date($('endTime').value);
+      if (isNaN(end)) throw new Error('Choose a valid target finish time.');
+      start = new Date(end.getTime() - mins * 60000);
+    }
+
+    const stored = energyBattery(a, b);
+    const grid = gridEnergy(stored);
+    const km = rangeAdded(stored);
+    const effectiveMaxKw = effectiveChargerKw(kw, type, shared);
+    const avgSupplyKw = mins > 0 ? grid / (mins / 60) : 0;
+
+    // Sweet-spot 80% callout for Fast DC sessions going above 85%
+    let sweetSpotHtml = '';
+    if (type === 'Fast' && a < 80 && b > 85) {
+      const minsTo80 = durationMinutes(a, 80, kw, type, shared);
+      const savedMins = Math.max(0, Math.round(mins - minsTo80));
+      const kmAt80 = Math.round(rangeAdded(energyBattery(a, 80)));
+      if (savedMins >= 5) {
+        sweetSpotHtml = `
+          <div class="sweet-spot-alert">
+            <span>⚡</span>
+            <div><strong>Highway Sweet-Spot Tip:</strong> Unplugging at <strong>80%</strong> saves <strong>${durationText(savedMins)}</strong> of top-end taper time while still adding <strong>+${kmAt80} km</strong> of range.</div>
+          </div>
+        `;
+      }
+    }
+
+    $('timeResult').innerHTML = `
+      <div class="hero-metric">
+        <div class="eyebrow">Estimated Duration · ${a}% → ${b}%</div>
+        <div class="big-val">${durationText(mins)}</div>
+        <div class="sub-val">${start.toLocaleString('en-IN', { weekday: 'short', hour: 'numeric', minute: '2-digit' })} → <strong>${end.toLocaleString('en-IN', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</strong> · <strong>+${Math.round(km)} km</strong> range</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><b>+${Math.round(km)} km</b><small>Est. range added (@ ${cfg.kmPerKwh} km/kWh)</small></div>
+        <div class="kpi"><b>${fmt(stored)} kWh</b><small>Stored in pack (${fmt(grid)} kWh supply)</small></div>
+        <div class="kpi"><b>${fmt(effectiveMaxKw, 1)} kW</b><small>Peak usable${type === 'Fast' && shared ? ' (shared gun)' : ''}</small></div>
+        <div class="kpi"><b>${fmt(avgSupplyKw, 2)} kW</b><small>Avg tapered supply rate</small></div>
+      </div>
+      ${sweetSpotHtml}
+      <div class="curve-box">
+        <div class="curve-head">
+          <div>${type === 'Slow' ? 'AC' : 'DC'} Power Taper Profile</div>
+          <span>${a}%–${b}% highlighted</span>
+        </div>
+        ${buildCurveSvg(type, effectiveMaxKw, a, b)}
+      </div>
+      <div class="footnote">${type === 'Fast' && (shared ? kw / 2 : kw) > cfg.vehicleLimit ? `Charger output capped at your vehicle's ${cfg.vehicleLimit} kW DC limit. ` : ''}Includes ${cfg.efficiency}% charging efficiency and SOC-band tapering.</div>
+    `;
+  } catch (e) {
+    if (!silent) toast(e.message || 'Please check entered values.');
+  }
+}
+
+// 2. CHARGING COST
+function calculateCost(silent = false, forceRender = false) {
+  if (!silent) calculatedPanels.cost = true;
+  if (silent && !calculatedPanels.cost && !forceRender) return;
+  try {
+    const type = $('costType').value;
+    const rate = validNumber('costRate', 'Tariff rate', 0, 100000);
+    const extra = validNumber('costExtra', 'Other charges', 0, 1000000);
+    const a = validNumber('costStart', 'Start battery', 0, 99);
+    const b = validNumber('costEnd', 'Target battery', 1, 100, false);
+    socRange(a, b);
+
+    const stored = energyBattery(a, b);
+    const grid = gridEnergy(stored);
+    const km = rangeAdded(stored);
+    const m = money(grid, type, rate, extra, $('gstToggle').checked);
+    const costPerKm = km > 0 ? m.total / km : 0;
+
+    $('costResult').innerHTML = `
+      <div class="hero-metric">
+        <div class="eyebrow">Total Payable · ${type}</div>
+        <div class="big-val">₹${fmt(m.total)}</div>
+        <div class="sub-val">Running cost: <strong>₹${fmt(costPerKm)}/km</strong> · <strong>+${Math.round(km)} km</strong> added</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><b>${fmt(stored)} kWh</b><small>Battery energy added</small></div>
+        <div class="kpi"><b>${fmt(grid)} units</b><small>Billed supply (${cfg.efficiency}% eff.)</small></div>
+        <div class="kpi"><b>₹${fmt(m.energy)}</b><small>Base energy @ ₹${fmt(rate, 2)}</small></div>
+        <div class="kpi"><b>₹${fmt(m.gst)}</b><small>GST (${isPublic(type) && $('gstToggle').checked ? cfg.gstRate + '%' : '0%'})</small></div>
+      </div>
+      <div class="footnote">Other charges: ₹${fmt(extra)}. ${isPublic(type) ? 'GST applies to energy plus other charges.' : 'No public charging GST applied.'}</div>
+    `;
+  } catch (e) {
+    if (!silent) toast(e.message || 'Please check entered values.');
+  }
+}
+
+// 3. COMPARE STATIONS
+function stationData(prefix, a, b) {
+  const type = $(prefix + 'Type').value;
+  const rate = validNumber(prefix + 'Rate', 'Station rate', 0, 100000);
+  const extra = validNumber(prefix + 'Extra', 'Other fees', 0, 1000000);
+  const kw = validNumber(prefix + 'Kw', 'Station power', 0.1, 1000, false);
+  const shared = $(prefix + 'Shared').checked;
+  const stored = energyBattery(a, b);
+  const grid = gridEnergy(stored);
+  const m = money(grid, type, rate, extra, true);
+  const cat = (type === 'Public AC' || type === 'Home' || type === 'Home solar') ? 'Slow' : 'Fast';
+  const mins = durationMinutes(a, b, kw, cat, shared);
+  return {
+    name: $(prefix + 'Name').value.trim() || (prefix === 'a' ? 'Station A' : 'Station B'),
+    type, rate, extra, kw, shared, stored, grid, m, mins
+  };
+}
+
+function compare(silent = false, forceRender = false) {
+  if (!silent) calculatedPanels.compare = true;
+  if (silent && !calculatedPanels.compare && !forceRender) return;
+  try {
+    const a = validNumber('cmpStart', 'Start battery', 0, 99);
+    const b = validNumber('cmpEnd', 'Target battery', 1, 100, false);
+    socRange(a, b);
+
+    const A = stationData('a', a, b);
+    const B = stationData('b', a, b);
+
+    const costDiff = Math.abs(A.m.total - B.m.total);
+    const timeDiff = Math.abs(Math.round(A.mins) - Math.round(B.mins));
+    const cheaper = A.m.total < B.m.total ? 'A' : B.m.total < A.m.total ? 'B' : 'tie';
+    const faster = Math.round(A.mins) < Math.round(B.mins) ? 'A' : Math.round(B.mins) < Math.round(A.mins) ? 'B' : 'tie';
+
+    $('boxA').classList.toggle('winner', cheaper === 'A' && faster !== 'B');
+    $('boxB').classList.toggle('winner', cheaper === 'B' && faster !== 'A');
+
+    $('boxA').querySelector('.station-top').innerHTML = `<h3>${A.name}</h3>${cheaper === 'A' ? '<span class="win-pill">Cheaper</span>' : faster === 'A' ? '<span class="win-pill" style="background:var(--accent)">Faster</span>' : ''}`;
+    $('boxB').querySelector('.station-top').innerHTML = `<h3>${B.name}</h3>${cheaper === 'B' ? '<span class="win-pill">Cheaper</span>' : faster === 'B' ? '<span class="win-pill" style="background:var(--accent)">Faster</span>' : ''}`;
+
+    const maxCost = Math.max(A.m.total, B.m.total, 1);
+    const maxMins = Math.max(A.mins, B.mins, 1);
+
+    let rec = '';
+    if (cheaper === 'tie' && faster === 'tie') {
+      rec = 'Both stations are virtually identical in total cost and charging time.';
+    } else if (cheaper === faster) {
+      const w = cheaper === 'A' ? A.name : B.name;
+      rec = `<strong>${w}</strong> wins on both fronts — saving <strong>₹${fmt(costDiff)}</strong> and finishing <strong>${durationText(timeDiff)}</strong> faster.`;
+    } else {
+      const cText = cheaper === 'tie' ? 'Both cost the same' : `<strong>${cheaper === 'A' ? A.name : B.name}</strong> saves <strong>₹${fmt(costDiff)}</strong>`;
+      const fText = faster === 'tie' ? 'take the same time' : `<strong>${faster === 'A' ? A.name : B.name}</strong> finishes <strong>${durationText(timeDiff)}</strong> sooner`;
+      rec = `${cText}, while ${fText}. Pick based on whether savings or speed matters more.`;
+    }
+
+    $('compareResult').innerHTML = `
+      <div class="compare-grid">
+        ${[A, B].map(x => `
+          <div class="hero-metric">
+            <div class="eyebrow">${x.name} · ${x.type}${x.shared ? ' (Shared)' : ''}</div>
+            <div class="big-val">₹${fmt(x.m.total)}</div>
+            <div class="sub-val"><strong>${durationText(x.mins)}</strong> · ${fmt(x.grid)} kWh supply</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="bar-compare">
+        <div class="bar-row">
+          <div class="bar-row-head"><span>Cost Comparison</span><span>₹${fmt(A.m.total)} vs ₹${fmt(B.m.total)}</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${(A.m.total / maxCost) * 100}%"></div></div>
+          <div class="bar-bg" style="margin-top:4px"><div class="bar-fill alt" style="width:${(B.m.total / maxCost) * 100}%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-row-head"><span>Time Comparison</span><span>${durationText(A.mins)} vs ${durationText(B.mins)}</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${(A.mins / maxMins) * 100}%"></div></div>
+          <div class="bar-bg" style="margin-top:4px"><div class="bar-fill alt" style="width:${(B.mins / maxMins) * 100}%"></div></div>
+        </div>
+      </div>
+      <div class="rec-banner"><strong>Recommendation:</strong> ${rec}</div>
+    `;
+  } catch (e) {
+    if (!silent) toast(e.message || 'Please check entered values.');
+  }
+}
+
+// 4. SESSION PLANNER (TARGET SOC / FIXED TIME / FIXED BUDGET)
+function calculateRequired(silent = false, forceRender = false) {
+  if (!silent) calculatedPanels.required = true;
+  if (silent && !calculatedPanels.required && !forceRender) return;
+  try {
+    const mode = getSegment('planMode');
+    const a = validNumber('reqStart', 'Current battery', 0, 99);
+    const type = $('reqType').value;
+    const kw = validNumber('reqKw', 'Charger power', 0.1, 1000, false);
+    const rate = validNumber('reqRate', 'Tariff rate', 0, 100000);
+    const extra = validNumber('reqExtra', 'Other charges', 0, 1000000);
+    const gstOn = $('reqGst').checked;
+    const shared = $('reqShared').checked;
+    const cat = (type === 'Public AC' || type === 'Home' || type === 'Home solar') ? 'Slow' : 'Fast';
+
+    if (mode === 'soc') {
+      const b = validNumber('reqEnd', 'Desired battery', 1, 100, false);
+      socRange(a, b);
+      const stored = energyBattery(a, b);
+      const grid = gridEnergy(stored);
+      const km = rangeAdded(stored);
+      const m = money(grid, type, rate, extra, gstOn);
+      const mins = durationMinutes(a, b, kw, cat, shared);
+
+      $('reqResult').innerHTML = `
+        <div class="hero-metric">
+          <div class="eyebrow">Wallet Top-Up Needed · ${a}% → ${b}%</div>
+          <div class="big-val">₹${fmt(m.total)}</div>
+          <div class="sub-val">Rounded top-up: <strong>₹${Math.ceil(m.total / 10) * 10}</strong> · Adds <strong>+${Math.round(km)} km</strong></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><b>${fmt(grid)} kWh</b><small>Supply units to select</small></div>
+          <div class="kpi"><b>${durationText(mins)}</b><small>Estimated session time</small></div>
+          <div class="kpi"><b>+${Math.round(km)} km</b><small>Range gained (${fmt(stored)} kWh)</small></div>
+          <div class="kpi"><b>₹${fmt(m.gst + extra)}</b><small>GST + other fees</small></div>
+        </div>
+        <div class="footnote">Calculated with ${cfg.efficiency}% efficiency and ${cat === 'Slow' ? 'AC' : 'DC'} taper bands.</div>
+      `;
+    } else if (mode === 'time') {
+      const targetMins = validNumber('reqMins', 'Stop duration', 1, 1440, false);
+      const sim = simulateForwardByTime(a, targetMins, kw, cat, shared);
+      const endSoc = sim.endSoc;
+      const stored = energyBattery(a, endSoc);
+      const grid = gridEnergy(stored);
+      const km = rangeAdded(stored);
+      const m = money(grid, type, rate, extra, gstOn);
+
+      $('reqResult').innerHTML = `
+        <div class="hero-metric">
+          <div class="eyebrow">Projected Battery After ${durationText(sim.usedMins)}</div>
+          <div class="big-val">${a}% → ${fmt(endSoc, 1)}%</div>
+          <div class="sub-val">Adds <strong>+${Math.round(km)} km</strong> range · Est. bill <strong>₹${fmt(m.total)}</strong></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><b>+${Math.round(km)} km</b><small>Range gained (+${fmt(endSoc - a, 1)}% SOC)</small></div>
+          <div class="kpi"><b>₹${fmt(m.total)}</b><small>Estimated cost (incl. GST)</small></div>
+          <div class="kpi"><b>${fmt(grid)} kWh</b><small>Supply units drawn</small></div>
+          <div class="kpi"><b>${fmt(stored)} kWh</b><small>Net energy stored in pack</small></div>
+        </div>
+        <div class="footnote">${sim.hitFull ? `Battery reaches 100% in ${durationText(sim.usedMins)}. ` : ''}Walks forward along your ${cat === 'Slow' ? 'AC' : 'DC'} taper curve.</div>
+      `;
+    } else {
+      const budget = validNumber('reqBudget', 'Wallet budget', 1, 100000, false);
+      const gstMult = (isPublic(type) && gstOn) ? (1 + cfg.gstRate / 100) : 1;
+      const preTaxBudget = budget / gstMult;
+      const energyBudget = Math.max(0, preTaxBudget - extra);
+      const maxGridByBudget = rate > 0 ? energyBudget / rate : gridEnergy(energyBattery(a, 100));
+      const maxGridToFull = gridEnergy(energyBattery(a, 100));
+      const actualGrid = Math.min(maxGridByBudget, maxGridToFull);
+      const stored = actualGrid * (cfg.efficiency / 100);
+      const endSoc = Math.min(100, a + (stored / cfg.battery) * 100);
+      const km = rangeAdded(stored);
+      const mins = endSoc > a ? durationMinutes(a, endSoc, kw, cat, shared) : 0;
+
+      $('reqResult').innerHTML = `
+        <div class="hero-metric">
+          <div class="eyebrow">Projected Battery For ₹${fmt(budget, 0)} Budget</div>
+          <div class="big-val">${a}% → ${fmt(endSoc, 1)}%</div>
+          <div class="sub-val">Adds <strong>+${Math.round(km)} km</strong> range · Takes <strong>${durationText(mins)}</strong></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><b>${fmt(actualGrid)} kWh</b><small>Supply units covered</small></div>
+          <div class="kpi"><b>${durationText(mins)}</b><small>Estimated session time</small></div>
+          <div class="kpi"><b>+${Math.round(km)} km</b><small>Range gained (+${fmt(endSoc - a, 1)}% SOC)</small></div>
+          <div class="kpi"><b>${fmt(stored)} kWh</b><small>Net energy stored in pack</small></div>
+        </div>
+        <div class="footnote">${maxGridByBudget > maxGridToFull ? 'Budget exceeds full 100% charge cost. ' : ''}Accounts for ${cfg.efficiency}% efficiency${isPublic(type) && gstOn ? `, ${cfg.gstRate}% GST` : ''} and other fees.</div>
+      `;
+    }
+  } catch (e) {
+    if (!silent) toast(e.message || 'Please check entered values.');
+  }
+}
+
+// SELF-CALIBRATION HELPER
+function updateCalibrationHelper() {
+  try {
+    const type = $('calType').value;
+    const kw = Number($('calKw').value);
+    const a = Number($('calStart').value);
+    const b = Number($('calEnd').value);
+    const actualMins = Number($('calActualMins').value);
+    if (!kw || b <= a || !actualMins) return;
+
+    const stored = energyBattery(a, b);
+    const impliedAvgBatteryKw = stored / (actualMins / 60);
+    const impliedOverallPct = (impliedAvgBatteryKw / kw) * 100;
+    const modelMins = durationMinutes(a, b, kw, type, false);
+    const diff = Math.round(actualMins - modelMins);
+
+    $('calibResult').innerHTML = `
+      <strong>Session Analysis (${a}% → ${b}% on ${kw} kW):</strong><br>
+      • Energy stored: <strong>${fmt(stored, 2)} kWh</strong> · Implied net rate: <strong>${fmt(impliedAvgBatteryKw, 2)} kW</strong> (${fmt(impliedOverallPct, 1)}% of charger rating)<br>
+      • Current ChargeIQ model predicts: <strong>${durationText(modelMins)}</strong> (${diff === 0 ? 'exact match' : diff > 0 ? `${diff} min shorter than observed` : `${Math.abs(diff)} min longer than observed`})
+    `;
+  } catch {}
+}
+
+// NAVIGATION & INTERACTIONS
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(x => x.classList.toggle('hidden', x.id !== tab));
+}
+
+document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+function setTypeButtons(id, fn) {
+  $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    setSegment(id, b.dataset.v);
+    fn(b.dataset.v);
+  }));
+}
+
+setTypeButtons('timeType', v => {
+  $('timeKw').value = v === 'Slow' ? 3.3 : 60;
+  syncPowerChips();
+  calculateTime(true);
+});
+
+setTypeButtons('timeMode', v => {
+  $('startTimeWrap').classList.toggle('hidden', v !== 'start');
+  $('endTimeWrap').classList.toggle('hidden', v !== 'end');
+  calculateTime(true);
+});
+
+setTypeButtons('planMode', v => {
+  $('planEndWrap').classList.toggle('hidden', v !== 'soc');
+  $('planMinsWrap').classList.toggle('hidden', v !== 'time');
+  $('planBudgetWrap').classList.toggle('hidden', v !== 'budget');
+  calculateRequired(true);
+});
+
+function syncPowerChips() {
+  const val = Number($('timeKw').value);
+  document.querySelectorAll('#powerChips .qchip').forEach(c => {
+    c.classList.toggle('active', Number(c.dataset.kw) === val);
+  });
+}
+
+document.querySelectorAll('#powerChips .qchip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const kw = Number(chip.dataset.kw);
+    const type = chip.dataset.type;
+    setSegment('timeType', type);
+    $('timeKw').value = kw;
+    syncPowerChips();
+    calculateTime(true);
+  });
+});
+
+
+
+// Live auto-calculation listeners
+['timeKw', 'timeStart', 'timeEnd', 'startTime', 'endTime', 'timeShared'].forEach(id => {
+  $(id).addEventListener('input', () => {
+    if (id === 'timeKw') syncPowerChips();
+    calculateTime(true);
+  });
+});
+
+['costRate', 'costExtra', 'costStart', 'costEnd', 'gstToggle'].forEach(id => {
+  $(id).addEventListener('input', () => calculateCost(true));
+});
+$('costType').addEventListener('change', () => {
+  $('costRate').value = rateMap()[$('costType').value] ?? 0;
+  calculateCost(true);
+});
+
+['cmpStart', 'cmpEnd', 'aName', 'aKw', 'aRate', 'aExtra', 'aShared', 'bName', 'bKw', 'bRate', 'bExtra', 'bShared'].forEach(id => {
+  $(id).addEventListener('input', () => compare(true));
+});
+$('aType').addEventListener('change', () => {
+  const t = $('aType').value;
+  $('aRate').value = rateMap()[t] ?? 0;
+  $('aKw').value = (t === 'Home' || t === 'Home solar') ? 3.3 : t === 'Public AC' ? 7.2 : 60;
+  compare(true);
+});
+$('bType').addEventListener('change', () => {
+  const t = $('bType').value;
+  $('bRate').value = rateMap()[t] ?? 0;
+  $('bKw').value = (t === 'Home' || t === 'Home solar') ? 3.3 : t === 'Public AC' ? 7.2 : 120;
+  compare(true);
+});
+
+['reqStart', 'reqEnd', 'reqMins', 'reqBudget', 'reqKw', 'reqRate', 'reqExtra', 'reqGst', 'reqShared'].forEach(id => {
+  $(id).addEventListener('input', () => calculateRequired(true));
+});
+$('reqType').addEventListener('change', () => {
+  const t = $('reqType').value;
+  $('reqRate').value = rateMap()[t] ?? 0;
+  $('reqKw').value = (t === 'Home' || t === 'Home solar') ? 3.3 : t === 'Public AC' ? 7.2 : 60;
+  calculateRequired(true);
+});
+
+['calType', 'calKw', 'calStart', 'calEnd', 'calActualMins'].forEach(id => {
+  $(id).addEventListener('input', updateCalibrationHelper);
+});
+
+$('calcTime').onclick = () => calculateTime(false);
+$('calcCost').onclick = () => calculateCost(false);
+$('calcCompare').onclick = () => compare(false);
+$('calcRequired').onclick = () => calculateRequired(false);
+
+// RESETS
+$('resetTime').onclick = () => {
+  setSegment('timeType', 'Slow');
+  $('timeKw').value = 3.3;
+  $('timeShared').checked = false;
+  syncPowerChips();
+  $('timeStart').value = 45;
+  $('timeEnd').value = 100;
+  setSegment('timeMode', 'start');
+  $('startTimeWrap').classList.remove('hidden');
+  $('endTimeWrap').classList.add('hidden');
+  $('startTime').value = dateLocal(new Date());
+  $('endTime').value = dateLocal(new Date(Date.now() + 60 * 60000));
+  calculatedPanels.time = false;
+  updateSocVisual();
+  syncSharedUi();
+  setEmptyState('timeResult', 'No schedule calculated yet', 'Set your charger, battery %, and schedule above, then click <strong>Recalculate Schedule</strong>.');
+  toast('Charging time reset');
+};
+
+$('resetCost').onclick = () => {
+  $('costType').value = 'Home';
+  $('costRate').value = cfg.homeRate;
+  $('costExtra').value = 0;
+  $('costStart').value = 30;
+  $('costEnd').value = 80;
+  $('gstToggle').checked = true;
+  calculatedPanels.cost = false;
+  setEmptyState('costResult', 'No cost calculated yet', 'Enter your charging source, tariff, and battery range above, then click <strong>Calculate Cost</strong>.');
+  toast('Charging cost reset');
+};
+
+$('resetCompare').onclick = () => {
+  $('cmpStart').value = 30;
+  $('cmpEnd').value = 80;
+  $('aName').value = 'Station A';
+  $('aType').value = 'Public DC';
+  $('aKw').value = 60;
+  $('aRate').value = cfg.dcRate;
+  $('aExtra').value = 0;
+  $('aShared').checked = false;
+  $('bName').value = 'Station B';
+  $('bType').value = 'Public DC';
+  $('bKw').value = 120;
+  $('bRate').value = 24.5;
+  $('bExtra').value = 0;
+  $('bShared').checked = false;
+  calculatedPanels.compare = false;
+  $('boxA').classList.remove('winner');
+  $('boxB').classList.remove('winner');
+  $('boxA').querySelector('.station-top').innerHTML = '<h3>Station A</h3>';
+  $('boxB').querySelector('.station-top').innerHTML = '<h3>Station B</h3>';
+  $('compareResult').innerHTML = '';
+  toast('Comparison reset');
+};
+
+$('resetRequired').onclick = () => {
+  setSegment('planMode', 'soc');
+  $('planEndWrap').classList.remove('hidden');
+  $('planMinsWrap').classList.add('hidden');
+  $('planBudgetWrap').classList.add('hidden');
+  $('reqStart').value = 25;
+  $('reqEnd').value = 80;
+  $('reqMins').value = 30;
+  $('reqBudget').value = 500;
+  $('reqType').value = 'Public DC';
+  $('reqKw').value = 60;
+  $('reqRate').value = cfg.dcRate;
+  $('reqExtra').value = 0;
+  $('reqGst').checked = true;
+  $('reqShared').checked = false;
+  calculatedPanels.required = false;
+  setEmptyState('reqResult', 'No session plan calculated yet', 'Choose a planning mode and inputs above, then click <strong>Calculate Session Plan</strong>.');
+  toast('Session planner reset');
+};
+
+// SETTINGS MODAL
+function openSettings() {
+  updateCalibrationHelper();
+  $('settingsModal').classList.add('open');
+}
+function closeSettings() { $('settingsModal').classList.remove('open'); }
+
+$('settingsBtn').onclick = openSettings;
+$('editCurveLink').onclick = openSettings;
+$('closeSettings').onclick = closeSettings;
+$('settingsModal').addEventListener('click', e => {
+  if (e.target === $('settingsModal')) closeSettings();
+});
+
+$('curvePreset').onchange = () => {
+  const p = dcPresets[$('curvePreset').value];
+  if (p) Object.entries(p).forEach(([k, val]) => { $(k).value = val; });
+};
+
+function saveCfg() {
+  try {
+    validNumber('battery', 'Battery capacity', 0.1, 500, false);
+    validNumber('vehicleLimit', 'Vehicle DC limit', 0.1, 1000, false);
+    validNumber('efficiency', 'Charging efficiency', 50, 100, false);
+    validNumber('kmPerKwh', 'Real-world range', 1, 20, false);
+    validNumber('gstRate', 'Public GST', 0, 100, true);
+    ['homeRate', 'solarRate', 'acRate', 'dcRate'].forEach(k => validNumber(k, 'Tariff rate', 0, 100000, true));
+    ['ac1', 'ac2', 'ac3', 'ac4'].forEach(k => validNumber(k, 'AC taper factor', 10, 100, false));
+    ['dc1', 'dc2', 'dc3', 'dc4', 'dc5'].forEach(k => validNumber(k, 'DC taper factor', 5, 100, false));
+
+    for (const k of Object.keys(defaults)) {
+      const el = $(k);
+      if (el) cfg[k] = el.tagName === 'SELECT' ? el.value : Number(el.value);
+    }
+    localStorage.setItem('chargeIQSettings_v4', JSON.stringify(cfg));
+    refreshBadges();
+    if (calculatedPanels.time) calculateTime(true, true);
+    if (calculatedPanels.cost) calculateCost(true, true);
+    if (calculatedPanels.compare) compare(true, true);
+    if (calculatedPanels.required) calculateRequired(true, true);
+    closeSettings();
+    toast('Settings saved');
+  } catch (e) {
+    toast(e.message || 'Check settings values');
+  }
+}
+
+function loadCfg() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('chargeIQSettings_v4') || '{}');
+    cfg = { ...defaults, ...saved };
+  } catch {
+    cfg = { ...defaults };
+  }
+  for (const k of Object.keys(defaults)) {
+    if ($(k)) $(k).value = cfg[k];
+  }
+  refreshBadges();
+}
+
+$('saveSettings').onclick = saveCfg;
+$('resetSettings').onclick = () => {
+  cfg = { ...defaults };
+  for (const k of Object.keys(defaults)) {
+    if ($(k)) $(k).value = cfg[k];
+  }
+  localStorage.setItem('chargeIQSettings_v4', JSON.stringify(cfg));
+  refreshBadges();
+  updateCalibrationHelper();
+  if (calculatedPanels.time) calculateTime(true, true);
+  if (calculatedPanels.cost) calculateCost(true, true);
+  if (calculatedPanels.compare) compare(true, true);
+  if (calculatedPanels.required) calculateRequired(true, true);
+  toast('Defaults restored');
+};
+
+// INIT
+applyTheme(localStorage.getItem('chargeIQ_theme') || 'light');
+$('startTime').value = dateLocal(new Date());
+$('endTime').value = dateLocal(new Date(Date.now() + 60 * 60000));
+loadCfg();
+updateSocVisual();
+syncSharedUi();
+resetAllResultPanels();
+
+// PWA INSTALLABILITY & OFFLINE CACHE (uses icon_charge.png)
+(function setupPwa() {
+  const manifestObj = {
+    name: "ChargeIQ — EV Charging & Range Planner",
+    short_name: "ChargeIQ",
+    description: "EV charging time, tariff cost, station comparison, and session planner.",
+    start_url: "./",
+    scope: "./",
+    display: "standalone",
+    background_color: "#f3f6fa",
+    theme_color: "#0d9488",
+    icons: [
+      {
+        src: "icon_charge.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any maskable"
+      }
+    ]
+  };
+
+  // Use blob manifest when opened over http/https so Chromium install prompts work reliably
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    try {
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const blobUrl = URL.createObjectURL(blob);
+      const linkEl = $("pwaManifestLink");
+      if (linkEl) linkEl.setAttribute("href", blobUrl);
+    } catch {}
+  }
+
+  let deferredPrompt = null;
+  const installBtn = $("installBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.classList.remove("hidden");
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) {
+        toast("Use browser menu → 'Add to Home screen' to install");
+        return;
+      }
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.add("hidden");
+      if (choice && choice.outcome === "accepted") {
+        toast("ChargeIQ installed");
+      }
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    if (installBtn) installBtn.classList.add("hidden");
+    toast("ChargeIQ added to home screen");
+  });
+
+  // Register inline Service Worker over http/https for offline caching
+  if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+    const swCode = `
+      const CACHE_NAME = "chargeiq-v4-1";
+      const ASSETS = ["./", "./icon_charge.png"];
+      self.addEventListener("install", (event) => {
+        event.waitUntil(
+          caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).catch(() => {}))
+        );
+        self.skipWaiting();
+      });
+      self.addEventListener("activate", (event) => {
+        event.waitUntil(
+          caches.keys().then((keys) =>
+            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+          )
+        );
+        self.clients.claim();
+      });
+      self.addEventListener("fetch", (event) => {
+        if (event.request.method !== "GET") return;
+        event.respondWith(
+          caches.match(event.request).then((cached) =>
+            cached || fetch(event.request).then((resp) => {
+              const copy = resp.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+              return resp;
+            }).catch(() => cached)
+          )
+        );
+      });
+    `;
+    try {
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    } catch {}
+  }
+})();
+
+</script>
+</body>
+</html>
